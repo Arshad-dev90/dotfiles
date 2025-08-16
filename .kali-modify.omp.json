@@ -1,0 +1,91 @@
+{
+    "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+    "blocks": [
+        {
+            "alignment": "left",
+            "segments": [
+                {
+                    "foreground": "#E0E0E0",
+                    "foreground_templates": [
+                        "{{ if .Root }}#FF8A80{{ end }}"
+                    ],
+                    "properties": {
+                        "display_host": false
+                    },
+                    "style": "plain",
+                    "template": "<#AAAAAA>\u250c\u2500\u2500(</>fedops<#AAAAAA>)</>",
+                    "type": "session"
+                },
+                {
+                    "foreground": "#F5F5F5",
+                    "properties": {
+                        "fetch_version": false,
+                        "fetch_virtual_env": true
+                    },
+                    "style": "plain",
+                    "template": "<#AAAAAA>-[</>\ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ if .Venv }}{{ .Venv }}{{ end }}{{ .Full }}{{ end }}<#AAAAAA>]</>",
+                    "type": "python"
+                },
+                {
+                    "foreground": "#E0E0E0",
+                    "properties": {
+                        "folder_separator_icon": "<#CCCCCC>/</>",
+                        "style": "full"
+                    },
+                    "style": "plain",
+                    "template": "<#AAAAAA>-[</>{{ .Path }}<#AAAAAA>]</>",
+                    "type": "path"
+                },
+                {
+                    "foreground": "#80DEEA",
+                    "style": "plain",
+                    "template": "<#AAAAAA>-[</>{{ .HEAD }}<#AAAAAA>]</>",
+                    "type": "git"
+                }
+            ],
+            "type": "prompt"
+        },
+        {
+            "alignment": "right",
+            "segments": [
+                {
+                    "foreground": "#E0E0E0",
+                    "properties": {
+                        "always_enabled": true,
+                        "style": "round"
+                    },
+                    "style": "plain",
+                    "template": " {{ .FormattedMs }} ",
+                    "type": "executiontime"
+                },
+                {
+                    "foreground": "#E0E0E0",
+                    "foreground_templates": [
+                        "{{ if gt .Code 0 }}#FF8A80{{ end }}"
+                    ],
+                    "properties": {
+                        "always_enabled": true
+                    },
+                    "style": "plain",
+                    "template": " {{ if gt .Code 0 }}\uea76{{else}}\uf42e{{ end }} ",
+                    "type": "status"
+                }
+            ],
+            "type": "prompt"
+        },
+        {
+            "alignment": "left",
+            "newline": true,
+            "segments": [
+                {
+                    "foreground": "#CCCCCC",
+                    "style": "plain",
+                    "template": "<#AAAAAA>\u2514\u2500</>{{ if .Root }}<#FF8A80>#</>{{ else }}${{ end }} ",
+                    "type": "text"
+                }
+            ],
+            "type": "prompt"
+        }
+    ],
+    "version": 3
+}

@@ -1,0 +1,5 @@
+gui:
+  theme:
+    selectedLineBgColor: ["#4c4f69"]
+    activeBorderColor: ["white", "bold"]
+    inactiveBorderColor: ["gray"]
